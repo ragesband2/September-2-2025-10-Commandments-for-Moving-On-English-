@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Transition Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .commandment-row {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .commandment-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .expanded-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        
+        .expanded-content.active {
+            max-height: 1000px;
+        }
+        
+        .image-container img {
+            transition: filter 2s ease, transform 0.3s ease;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 30px rgba(236, 72, 153, 0.8); }
+        }
+        
+        .color-transition {
+            transition: filter 2s ease;
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ef4444;
+            margin-left: 8px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-6xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">10 Commandments for Moving On</h1>
+            <p class="text-lg text-gray-600">Transitioning from Monogamy to Polygamy/Concubinage</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+                    <tr>
+                        <th class="py-4 px-6 text-left">#</th>
+                        <th class="py-4 px-6 text-left">Commandment</th>
+                        <th class="py-4 px-6 text-left">Description</th>
+                        <th class="py-4 px-6 text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="commandmentTable">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-600">
+            <p class="mb-2">"Past is past. Mapapatawad ko sila maraming consent basta walang iwanan."</p>
+            <p class="text-sm">Empower yourself to redefine relationships on your own terms.</p>
+        </footer>
+    </div>
+
+    <script>
+        const commandments = [
+            {
+                id: 1,
+                title: "Reject Monogamy Outright",
+                description: "Refuse lifelong 1-on-1 commitments. Prioritize open/poly relationships.",
+                detailText: "Ayoko na magpakasal sa isa lang.",
+                imageUrl: "https://picsum.photos/seed/monogamy/300/200.jpg",
+                altText: "Monogamy symbol"
+            },
+            {
+                id: 2,
+                title: "Focus on New Connections, Not Exes",
+                description: "Cut ties with ex-partners. Redirect energy to new people.",
+                detailText: "Hindi makamove on kayna ex… iwan si ex focus mga bagong darating.",
+                imageUrl: "https://picsum.photos/seed/newconnections/300/200.jpg",
+                altText: "New relationships"
+            },
+            {
+                id: 3,
+                title: "Eliminate Jealousy in Relationships",
+                description: "Avoid possessive partners. Polygamy is a 'green flag' (non-jealous).",
+                detailText: "Sunugin natin ang close relationship ayaw nina third party… si ex selosa red flag.",
+                imageUrl: "https://picsum.photos/seed/jealousy/300/200.jpg",
+                altText: "Jealousy concept"
+            },
+            {
+                id: 4,
+                title: "Embrace Non-Monogamy",
+                description: "Reject 1-on-1 expectations. Seek multiple partners openly.",
+                detailText: "Kung ayaw nina ex monogamy… iwan si ex may iba pa naman dyan.",
+                imageUrl: "https://picsum.photos/seed/nonmonogamy/300/200.jpg",
+                altText: "Non-monogamy illustration"
+            },
+            {
+                id: 5,
+                title: "Prioritize Self-Growth Over Age",
+                description: "Use time to build diverse connections, not just romantic ones.",
+                detailText: "Move on sa age 30… maraming egg cells na mga karelasyon.",
+                imageUrl: "https://picsum.photos/seed/selfgrowth/300/200.jpg",
+                altText: "Self growth concept"
+            },
+            {
+                id: 6,
+                title: "Never Reconcile with Unfaithful Exes",
+                description: "If an ex returns after cheating, reject them. You deserve better.",
+                detailText: "Kung babalik si ex 1 is to 1… wag na balikan kasi may third party na yan.",
+                imageUrl: "https://picsum.photos/seed/unfaithful/300/200.jpg",
+                altText: "Unfaithful relationship"
+            },
+            {
+                id: 7,
+                title: "Consider Concubinage (If Single)",
+                description: "For single people: explore consensual non-monogamy. Avoid if already committed.",
+                detailText: "Mangabit ka sa mga concubinage basta single safe… kapag taken kasi selosa red flag.",
+                imageUrl: "https://picsum.photos/seed/concubinage/300/200.jpg",
+                altText: "Concubinage concept"
+            },
+            {
+                id: 8,
+                title: "Respect Maternal Bonds",
+                description: "Honor mothers/parental figures. Their approval matters.",
+                detailText: "Marami akong nanay i respect that.",
+                imageUrl: "https://picsum.photos/seed/maternal/300/200.jpg",
+                altText: "Maternal bonds"
+            },
+            {
+                id: 9,
+                title: "Avoid Emotional Manipulation",
+                description: "Reject partners who use pregnancy/children to control you. Your feelings matter.",
+                detailText: "Kung mahal ka ni nanay ex hindi ka nya bubuntisin sa iba… kapag nabuntis si ex nanay sa iba… hindi kita mahal nanay ex.",
+                imageUrl: "https://picsum.photos/seed/manipulation/300/200.jpg",
+                altText: "Emotional manipulation"
+            },
+            {
+                id: 10,
+                title: "Choose Intelligence Over Emotion",
+                description: "Prioritize logic over heartache. Move forward decisively.",
+                detailText: "Utak delikado timbang mas better to walk away… past is past.",
+                imageUrl: "https://picsum.photos/seed/intelligence/300/200.jpg",
+                altText: "Intelligence concept"
+            }
+        ];
+
+        function populateTable() {
+            const tableBody = document.getElementById('commandmentTable');
+            
+            commandments.forEach(commandment => {
+                const row = document.createElement('tr');
+                row.className = 'commandment-row border-b hover:bg-gray-50';
+                row.dataset.id = commandment.id;
+                
+                row.innerHTML = `
+                    <td class="py-4 px-6 font-semibold text-gray-800">${commandment.id}</td>
+                    <td class="py-4 px-6 font-medium text-blue-600">${commandment.title}</td>
+                    <td class="py-4 px-6 text-gray-600">${commandment.description}</td>
+                    <td class="py-4 px-6 text-center">
+                        <button class="expand-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors">
+                            Expand <i class="fas fa-chevron-down ml-1"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        function setupExpandFunctionality() {
+            document.addEventListener('click', async (e) => {
+                if (e.target.closest('.expand-btn')) {
+                    const row = e.target.closest('.commandment-row');
+                    const commandmentId = parseInt(row.dataset.id);
+                    const commandment = commandments.find(c => c.id === commandmentId);
+                    
+                    // Create expanded content
+                    const existingExpandedContent = row.querySelector('.expanded-content');
+                    if (!existingExpandedContent) {
+                        const expandedDiv = document.createElement('tr');
+                        expandedDiv.className = 'expanded-content bg-gray-50';
+                        expandedDiv.innerHTML = `
+                            <td colspan="4" class="p-6">
+                                <div class="flex flex-col md:flex-row gap-6">
+                                    <div class="md:w-1/3">
+                                        <img src="${commandment.imageUrl}" 
+                                             alt="${commandment.altText}"
+                                             class="w-full h-48 object-cover rounded-lg shadow-md color-transition">
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <h3 class="text-xl font-semibold mb-3 text-gray-800">"${commandment.detailText}"</h3>
+                                        <p class="text-gray-600 mb-4">${commandment.description}</p>
+                                        <div class="flex items-center space-x-4 mt-4">
+                                            <button class="read-aloud-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md transition-colors flex items-center">
+                                                Read Aloud <span class="voice-indicator"></span>
+                                            </button>
+                                            <button class="close-expanded-btn bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md transition-colors">
+                                                Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        `;
+                        
+                        row.parentNode.insertBefore(expandedDiv, row.nextSibling);
+                        
+                        // Apply visual effects
+                        setTimeout(() => {
+                            const img = expandedDiv.querySelector('img');
+                            img.style.filter = 'hue-rotate(90deg) saturate(1.5)';
+                            
+                            // Add glow effect
+                            expandedDiv.classList.add('glow-effect');
+                        }, 100);
+                        
+                        // Update button text
+                        e.target.textContent = 'Close <i class="fas fa-chevron-up ml-1"></i>';
+                        e.target.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                        e.target.classList.add('bg-red-500', 'hover:bg-red-600');
+                    } else {
+                        // Remove expanded content
+                        existingExpandedContent.remove();
+                        
+                        // Reset button
+                        e.target.textContent = 'Expand <i class="fas fa-chevron-down ml-1"></i>';
+                        e.target.classList.remove('bg-red-500', 'hover:bg-red-600');
+                        e.target.classList.add('bg-blue-500', 'hover:bg-blue-600');
+                    }
+                }
+                
+                // Handle read aloud functionality
+                if (e.target.closest('.read-aloud-btn')) {
+                    const expandedContent = e.target.closest('.expanded-content');
+                    const textToRead = expandedContent.querySelector('h3').textContent + '. ' + 
+                                     expandedContent.querySelector('p').textContent;
+                    
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(textToRead);
+                        utterance.lang = 'en-US';
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1;
+                        speechSynthesis.speak(utterance);
+                    }
+                }
+                
+                // Handle close button
+                if (e.target.closest('.close-expanded-btn')) {
+                    const expandedContent = e.target.closest('.expanded-content');
+                    const row = expandedContent.previousElementSibling;
+                    const button = row.querySelector('.expand-btn');
+                    
+                    expandedContent.remove();
+                    button.textContent = 'Expand <i class="fas fa-chevron-down ml-1"></i>';
+                    button.classList.remove('bg-red-500', 'hover:bg-red-600');
+                    button.classList.add('bg-blue-500', 'hover:bg-blue-600');
+                }
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTable();
+            setupExpandFunctionality();
+        });
+    </script>
+</body>
+</html>
